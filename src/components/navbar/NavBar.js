@@ -1,32 +1,28 @@
-import React, { Component } from 'react'
-import { Row, Col, Button, Avatar, Dropdown, Menu } from 'antd'
+import React, { Component } from 'react';
+import { Row, Col, Button, Avatar, Dropdown, Menu } from 'antd';
 import { Link, withRouter } from 'react-router-dom';
-import { connect } from 'react-redux'
-import { logout } from '../../redux/actions/actions'
-import logo from '../../images/logo.png'
+import { connect } from 'react-redux';
+import { logout } from '../../redux/actions/actions';
+import logo from '../../images/logo.png';
 
 class NavBar extends Component {
   handleLogout = () => {
-    this.props.logout()
-    this.props.history.push('/')
+    this.props.logout();
+    this.props.history.push('/');
     window.location.reload(true);
-  }
+  };
 
   render() {
     const menu = (
       <Menu>
         <Menu.Item>
-          <Link to="/friends">
-            ดูรายชื่อเพื่อน
-          </Link>
+          <Link to="/friends">ดูรายชื่อเพื่อน</Link>
         </Menu.Item>
         <Menu.Item>
-          <Link to="/changepassword">
-            เปลี่ยนรหัสผ่าน
-          </Link>
+          <Link to="/changepassword">เปลี่ยนรหัสผ่าน</Link>
         </Menu.Item>
         <Menu.Item>
-          <Link onClick={() => this.handleLogout()} to='#'>
+          <Link onClick={() => this.handleLogout()} to="#">
             ออกจากระบบ
           </Link>
         </Menu.Item>
@@ -34,21 +30,19 @@ class NavBar extends Component {
     );
 
     return (
-      <Row style={{ height: '100%' }} type="flex" align="middle">
-        <Col span={4} style={{ height: '100%' }} type="flex" align="end">
+      <Row style={{ height: '100%' }} align="middle">
+        <Col span={4} style={{ height: '100%' }}>
           <Link to="/">
             <img src={logo} alt="Logo Fakebook" style={{ height: '5vh' }} />
           </Link>
         </Col>
         <Col span={20}>
-          <Row type="flex" justify="end">
-            <Col span={4} type="flex" align="end">
-              <Avatar
-                src={this.props.user.profilePic}
-              />
+          <Row justify="end">
+            <Col span={4} >
+              <Avatar src={this.props.user.profilePic} />
             </Col>
             <Dropdown overlay={menu}>
-              <Col span={6} type="flex" align="start">
+              <Col span={6}>
                 <Link to="/my-profile">
                   <Button type="link">{this.props.user.name}</Button>
                 </Link>
@@ -57,18 +51,18 @@ class NavBar extends Component {
           </Row>
         </Col>
       </Row>
-    )
+    );
   }
 }
 
 const mapStateToProps = (state) => {
   return {
-    user: state.user
-  }
-}
+    user: state.user,
+  };
+};
 
 const mapDispatchToProps = {
-  logout: logout
-}
+  logout: logout,
+};
 
-export default withRouter(connect(mapStateToProps, mapDispatchToProps)(NavBar))
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(NavBar));

@@ -1,16 +1,16 @@
-import { LOGIN_USER, LOGOUT_USER } from '../actions/actions'
-import jwtDecode from 'jwt-decode'
+import { LOGIN_USER, LOGOUT_USER } from '../actions/actions';
+import { jwtDecode } from 'jwt-decode';
 
 const initialState = () => {
   const token = localStorage.getItem('ACCESS_TOKEN');
   if (token) {
-    return jwtDecode(token)
+    return jwtDecode(token);
   } else {
     return {
-      role: "guest"
-    }
+      role: 'guest',
+    };
   }
-}
+};
 
 function userReducer(currentUser = initialState(), action) {
   switch (action.type) {
@@ -19,16 +19,15 @@ function userReducer(currentUser = initialState(), action) {
         id: action.id,
         role: action.role,
         name: action.name,
-        profilePic: action.profilePic
-      }
+        profilePic: action.profilePic,
+      };
     case LOGOUT_USER:
       return {
-        role: "guest"
-      }
+        role: 'guest',
+      };
     default:
-      return currentUser
+      return currentUser;
   }
 }
 
-
-export default userReducer
+export default userReducer;
